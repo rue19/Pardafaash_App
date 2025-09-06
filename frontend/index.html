@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>!pardafaash — Audio · Photo · Video Deepfake Detection</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-bg">
+    <div class="app-wrap">
+      <header class="app-header">
+        <div class="title-block">
+          <h1 class="app-title">⚠️ <span class="accent">pardafaash</span></h1>
+          <p class="subtitle">Audio • Photo • Video — Real-time deepfake detection</p>
+        </div>
+        <nav class="features">
+          <div class="feature" id="f-audio" aria-hidden>
+            <!-- audio svg -->
+            <svg viewBox="0 0 24 24" class="feature-icon"><path d="M12 3v10.5a3 3 0 0 0 6 0V6a3 3 0 0 0-6-3zM6 9v6a6 6 0 0 0 12 0" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Audio</span>
+          </div>
+          <div class="feature" id="f-photo" aria-hidden>
+            <!-- photo svg -->
+            <svg viewBox="0 0 24 24" class="feature-icon"><path d="M21 19V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 7l5 5 4-4 7 7" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Photo</span>
+          </div>
+          <div class="feature" id="f-video" aria-hidden>
+            <!-- video svg -->
+            <svg viewBox="0 0 24 24" class="feature-icon"><path d="M23 7v10a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 12l6-3v6l-6-3z" fill="currentColor"/></svg>
+            <span>Video</span>
+          </div>
+        </nav>
+      </header>
+
+      <main class="card">
+        <div class="inputs">
+          <label class="file-label">
+            <span class="label-title">Upload file</span>
+            <input id="fileInput" type="file" accept="image/*,video/*,audio/*" />
+          </label>
+
+          <label class="link-label">
+            <span class="label-title">Or paste URL</span>
+            <input id="linkInput" type="url" placeholder="https://example.com/file.mp4" />
+          </label>
+        </div>
+
+        <div class="controls">
+          <button id="analyzeBtn" class="btn primary">Analyze</button>
+          <button id="resetBtn" class="btn ghost">Reset</button>
+        </div>
+
+        <div id="feedback" class="feedback hidden" role="status" aria-live="polite">
+          <div id="spinner" class="spinner hidden" aria-hidden="true"></div>
+          <p id="feedbackMessage" class="feedback-text"></p>
+        </div>
+
+        <div class="report-row">
+          <button id="reportBtn" class="btn danger hidden">Report</button>
+          <small class="hint">Detected media types: <strong>Audio</strong>, <strong>Photo</strong>, <strong>Video</strong></small>
+        </div>
+      </main>
+
+      <footer class="foot">
+        <small>Built for hackathon — replace mock models with your trained detectors anytime.</small>
+      </footer>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
